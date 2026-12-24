@@ -1,0 +1,22 @@
+# main só recebe pull requests do ramo dev. Os outros ramos entram primeiro em dev, sem CI.
+# Quando o PR vem de dev o job é ignorado, o que conta como aprovado e não gasta minutos.
+name: dev-to-main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  dev-to-main:
+    if: >-
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      github.head_ref != 'dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: |
+          echo "::error::Este PR tem de entrar primeiro em dev. Muda a base para dev."
+          exit 1

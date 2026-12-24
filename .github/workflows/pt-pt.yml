@@ -4,7 +4,6 @@ name: pt-PT
 
 on:
   pull_request:
-  push:
     branches: [main]
 
 permissions:
