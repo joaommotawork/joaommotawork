@@ -1,0 +1,21 @@
+version: 2
+# Baseline from joaommota-labs/project-bootstrap: each month, one PR per
+# ecosystem for minor and patch versions and one for major versions.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      versions:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      majors:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["major"]
